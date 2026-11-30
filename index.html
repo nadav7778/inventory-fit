@@ -147,7 +147,7 @@ input.t[type=tel]{direction:ltr;text-align:right}
 
 /* after */
 .after{display:grid;gap:12px;counter-reset:s}
-@media(min-width:620px){.after{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:620px){.after{grid-template-columns:1fr 1fr}}
 .after div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 16px;text-align:right;counter-increment:s}
 .after div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold);font-weight:600;font-size:15px;margin-bottom:10px}
 .after b{display:block;font-weight:600;font-size:16px}
@@ -365,7 +365,8 @@ footer .btn{font-size:15px;min-height:46px}
     <h2 class="sec-title" id="after-t">מה קורה אחרי השליחה</h2>
     <div class="after" style="margin-top:18px">
       <div><b>קורא את התשובות</b><span>ומבין מה קורה אצלך היום.</span></div>
-      <div><b>מתקשר אליך</b><span>בזמן שבחרת, לשיחה קצרה.</span></div>
+      <div><b>שיחת היכרות קצרה</b><span>בזמן שבחרת, כדי לראות שיש התאמה.</span></div>
+      <div><b>פגישת אפיון</b><span>יושבים לעומק על איך החנות עובדת ומה המערכת צריכה לעשות.</span></div>
       <div><b>שולח הצעה בכתב</b><span>מה נבנה, כמה זמן זה ייקח וכמה זה עולה. אין התחייבות.</span></div>
     </div>
   </section>
@@ -374,8 +375,8 @@ footer .btn{font-size:15px;min-height:46px}
     <h2 class="sec-title" id="faq-t">שאלות נפוצות</h2>
     <div class="faq" style="margin-top:18px">
       <details><summary>צריך להחליף את תוכנת הקופה?</summary><p>לא בהכרח. קודם בודקים מה יש לך היום ואיך מתחברים אליו.</p></details>
-      <details><summary>כמה זמן לוקח להקים?</summary><p>תלוי בהיקף. אחרי השאלון והשיחה תקבל לוח זמנים מסודר.</p></details>
-      <details><summary>כמה זה עולה?</summary><p>המחיר נקבע אחרי שמבינים מה באמת צריך. ההצעה מגיעה בכתב, בלי התחייבות.</p></details>
+      <details><summary>כמה זמן לוקח להקים?</summary><p>תלוי בהיקף. אחרי פגישת האפיון תקבל לוח זמנים מסודר.</p></details>
+      <details><summary>כמה זה עולה?</summary><p>המחיר נקבע אחרי פגישת האפיון, כשברור מה באמת צריך. ההצעה מגיעה בכתב, בלי התחייבות.</p></details>
       <details><summary>מה קורה עם התשובות שלי?</summary><p>הן משמשות רק כדי לחזור אליך עם הצעה מתאימה, ולא עוברות לאף אחד אחר.</p></details>
     </div>
   </section>
