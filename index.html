@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#09090b">
+<title>שאלון התאמה · ניהול מלאי לחנות חומרי בניין</title>
+<meta name="description" content="שאלון התאמה קצר: איך המלאי מנוהל אצלך היום, ומה הכי מציק.">
+<style>
+@font-face{font-family:"Rubik";font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/rubik-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Rubik";font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/rubik-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --bg:#09090b;--card:#141416;--card2:#1a1a1d;--text:#f5f5f4;--muted:#a1a1aa;--dim:#71717a;
+  --gold:#e2c07c;--gold-ink:#1c1408;--gold-line:#e2c07c3d;--gold-soft:#e2c07c1a;
+  --line:#ffffff14;--line2:#ffffff1f;--err:#fca5a5;--ok:#86efac;
+  --r-lg:24px;--r-md:16px;--r-sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:"Rubik",Arial,sans-serif;color:var(--text);line-height:1.6;min-height:100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%,#e2c07c26,transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 40%,#8a6a3a14,transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 80%,#8a6a3a12,transparent 70%),
+    linear-gradient(180deg,#12100e 0%,#09090b 40%,#0d0b09 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:radial-gradient(#ffffff0f 1px,transparent 1px);background-size:22px 22px;
+}
+.wrap{position:relative;z-index:1;max-width:768px;margin:0 auto;padding:48px 20px 64px;display:flex;flex-direction:column;gap:40px;text-align:center}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* hero */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:14px;font-weight:500;letter-spacing:.02em;border:1px solid var(--gold-line);border-radius:999px;padding:6px 14px;background:#e2c07c0d}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.2;font-weight:700;margin-top:18px;letter-spacing:-.01em}
+h1 .g{color:var(--gold)}
+.sub{color:var(--muted);font-size:clamp(17px,3.6vw,19px);margin-top:14px;max-width:560px;margin-inline:auto}
+.process{color:var(--text);opacity:.9;font-size:16px;margin-top:18px;max-width:520px;margin-inline:auto}
+
+/* person */
+.person{display:flex;flex-direction:column;align-items:center;gap:12px}
+.avatar{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--gold),#8a6a3a,var(--gold));}
+.avatar span{display:flex;width:100%;height:100%;border-radius:50%;background:var(--card);align-items:center;justify-content:center;font-size:28px;font-weight:600;color:var(--gold)}
+.person b{font-size:18px;font-weight:600}
+.person p{color:var(--muted);font-size:15px;max-width:440px}
+
+/* section titles */
+.sec-title{font-size:clamp(22px,5vw,28px);font-weight:600;line-height:1.3}
+.sec-sub{color:var(--muted);font-size:15px;margin-top:6px}
+
+/* illustration */
+.illu{display:grid;gap:16px}
+.screen{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-lg);padding:18px;text-align:right;box-shadow:0 30px 60px -30px #000c;position:relative}
+.tag-illu{position:absolute;top:14px;left:14px;font-size:12px;color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:2px 10px}
+.screen h3{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 12px;border-radius:var(--r-sm);font-size:15px}
+.row+.row{margin-top:6px}
+.row.alt{background:#ffffff06}
+.row .qty{color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{font-size:12px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill.ok{color:var(--ok);background:#86efac14}
+.pill.low{color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line)}
+.alert{margin-top:12px;display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:var(--r-sm);background:var(--gold-soft);border:1px solid var(--gold-line);font-size:14px}
+.alert b{color:var(--gold);font-weight:600}
+.pains{display:grid;gap:10px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;text-align:right;font-size:15px;color:var(--text)}
+.pain::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:10px;vertical-align:middle}
+
+/* project */
+.projects{display:grid;gap:14px;margin-top:18px}
+@media(min-width:720px){.projects:has(.project+.project){grid-template-columns:1fr 1fr}}
+.project{position:relative;background:var(--card);border:1px solid var(--gold-line);border-radius:var(--r-lg);padding:22px;text-align:right;display:grid;gap:18px}
+.project .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.project .name{font-size:22px;font-weight:700;color:var(--gold)}
+.project .kind{color:var(--muted);font-size:15px}
+.project p{font-size:16px}
+.chips-static{display:flex;flex-wrap:wrap;gap:8px}
+.chips-static span{font-size:13px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px}
+.chat{background:#0e0e10;border:1px solid var(--line);border-radius:var(--r-md);padding:14px;display:grid;gap:8px;position:relative}
+.bubble{max-width:85%;padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.5}
+.bubble.me{justify-self:start;background:#1f2a22;border-top-right-radius:4px}
+.bubble.bot{justify-self:end;background:var(--card2);border:1px solid var(--line2);border-top-left-radius:4px}
+.bubble.bot b{color:var(--gold);font-weight:500}
+
+/* form card */
+.card{background:#141416e6;border:1px solid var(--gold-line);border-radius:var(--r-lg);padding:26px 20px;box-shadow:0 40px 80px -40px #000;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:right;scroll-margin-top:16px}
+.card .sec-title,.card .sec-sub{text-align:center}
+.progress{margin:20px 0 6px;display:flex;gap:6px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line2);transition:background .3s}
+.progress i.on{background:var(--gold)}
+.step-label{font-size:13px;color:var(--muted);text-align:center;margin-bottom:8px}
+.step{display:none}
+.step.active{display:block}
+.q{margin-top:22px}
+.q>legend,.q>label.ql{display:block;font-size:17px;font-weight:500;margin-bottom:10px}
+.q .hint{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+fieldset{border:0}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:560px){.opts{grid-template-columns:1fr 1fr}}
+.opt{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1px solid var(--line2);border-radius:var(--r-sm);background:#ffffff05;cursor:pointer;font-size:15px;transition:border-color .15s,background .15s;user-select:none}
+.opt:hover{border-color:#ffffff33}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .box{flex:none;width:18px;height:18px;border:1.5px solid #ffffff40;border-radius:50%;display:grid;place-items:center;transition:all .15s}
+.opt input[type=checkbox]+.box{border-radius:5px}
+.opt input:checked+.box{border-color:var(--gold);background:var(--gold)}
+.opt input:checked+.box::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-ink)}
+.opt input[type=checkbox]:checked+.box::after{width:9px;height:5px;border-radius:0;background:none;border:solid var(--gold-ink);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.opt:has(input:checked){border-color:var(--gold);background:var(--gold-soft)}
+.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.opt small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.opt.wide{grid-column:1/-1}
+input.t,textarea.t{width:100%;font:inherit;font-size:16px;color:var(--text);background:#0e0e10;border:1px solid var(--line2);border-radius:var(--r-sm);padding:12px 14px;min-height:48px;transition:border-color .15s}
+textarea.t{min-height:96px;resize:vertical}
+input.t:focus,textarea.t:focus{outline:none;border-color:var(--gold)}
+input.t[type=tel]{direction:ltr;text-align:right}
+.other-wrap{margin-top:8px;display:none}
+.other-wrap.show{display:block}
+.err{display:none;color:var(--err);font-size:14px;margin-top:8px}
+.err.show{display:block}
+.note-line{font-size:14px;color:var(--muted);margin-top:12px;text-align:center}
+.nav{display:flex;gap:10px;margin-top:28px}
+.btn{font:inherit;font-size:17px;font-weight:600;border:0;border-radius:var(--r-sm);min-height:52px;padding:0 22px;cursor:pointer;transition:filter .15s,opacity .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-gold{background:var(--gold);color:var(--gold-ink);flex:1}
+.btn-gold:hover{filter:brightness(1.07)}
+.btn-gold:disabled{opacity:.6;cursor:default}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:#ffffff40}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{display:none;text-align:center;padding:10px 0}
+.done.show{display:block}
+.done .check{width:64px;height:64px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid var(--gold-line)}
+.done .check::after{content:"";width:22px;height:12px;border:solid var(--gold);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(2px,-2px)}
+.done h2{font-size:26px;font-weight:700}
+.done p{color:var(--muted);margin-top:8px}
+.done .btn{margin-top:22px}
+.fail{display:none;margin-top:16px;padding:14px;border-radius:var(--r-sm);border:1px solid #fca5a540;background:#fca5a50d;text-align:center}
+.fail.show{display:block}
+.fail p{color:var(--err);font-size:15px}
+.fail .row-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.fail .btn{font-size:15px;min-height:46px}
+
+/* after */
+.after{display:grid;gap:12px;counter-reset:s}
+@media(min-width:620px){.after{grid-template-columns:repeat(3,1fr)}}
+.after div{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 16px;text-align:right;counter-increment:s}
+.after div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold);font-weight:600;font-size:15px;margin-bottom:10px}
+.after b{display:block;font-weight:600;font-size:16px}
+.after span{color:var(--muted);font-size:14px}
+
+/* faq */
+.faq{display:grid;gap:10px;text-align:right}
+details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:0 18px}
+details[open]{border-color:var(--gold-line)}
+summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:500;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:22px;font-weight:300;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:15px;padding-bottom:16px}
+
+footer{color:var(--dim);font-size:13px;display:grid;gap:14px;justify-items:center;padding-top:8px;border-top:1px solid var(--line)}
+footer .btn{font-size:15px;min-height:46px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <span class="eyebrow"><i></i>שאלון קצר · 2 דקות</span>
+    <h1>לדעת מה יש במחסן,<br><span class="g">בלי לספור.</span></h1>
+    <p class="sub">מערכת מלאי לחנות חומרי בניין. רואים מה יש, מה חסר ומה צריך להזמין.</p>
+    <p class="process">תענה על כמה שאלות על איך אתם עובדים היום. אחרי זה אחזור אליך ונדבר.</p>
+  </header>
+
+  <section class="person" aria-label="מי אני">
+    <div class="avatar"><span>נק</span></div>
+    <b>נדב קנה · <bdi>#חוסך לך</bdi></b>
+    <p>אני בונה לעסקים מערכות ניהול ואוטומציות, לפי איך שהעסק עובד בפועל.</p>
+  </section>
+
+
+  <section class="illu" aria-label="המחשה">
+    <div class="screen">
+      <span class="tag-illu">המחשה</span>
+      <h3>מלאי · מחסן ראשי</h3>
+      <div class="row"><span>מלט אפור 25 ק"ג</span><span class="qty">340 שקים</span><span class="pill ok">תקין</span></div>
+      <div class="row alt"><span>בלוק 20</span><span class="qty">1,200 יח'</span><span class="pill ok">תקין</span></div>
+      <div class="row"><span>צינור PVC 110</span><span class="qty">18 יח'</span><span class="pill low">להזמין</span></div>
+      <div class="row alt"><span>דבק קרמיקה</span><span class="qty">9 שקים</span><span class="pill low">להזמין</span></div>
+      <div class="alert"><span>
+        <b>2 פריטים מתחת למינימום.</b> הזמנה לספק מוכנה, צריך רק לאשר.</span></div>
+    </div>
+    <div class="pains">
+      <div class="pain">קבלן מבקש משהו, ורק אז מגלים שנגמר.</div>
+      <div class="pain">ספירת מלאי לוקחת ימים, ובסוף המספרים במחשב לא תואמים למה שיש.</div>
+      <div class="pain">מזמינים מספקים לפי הערכה, ולפעמים חסר ולפעמים יש יותר מדי.</div>
+    </div>
+    <p class="sec-sub">אם משהו מזה מוכר לך, השאלון יעזור לי להבין מה קורה אצלך.</p>
+  </section>
+
+  <section aria-labelledby="proj-t">
+    <h2 class="sec-title" id="proj-t">מה כבר בנינו</h2>
+    <p class="sec-sub">דוגמה למערכת שבנינו</p>
+    <!-- רשימת פרויקטים: כל פרויקט חדש = עוד <article class="project"> באותו מבנה (שם, סוג, תיאור, המחשה לא חובה, תגיות) -->
+    <div class="projects">
+    <article class="project">
+      <div class="head"><span class="name">עובד</span><span class="kind">עוזר עסקי בוואטסאפ</span></div>
+      <p>בעל העסק כותב או מקליט הודעה בוואטסאפ, ועובד מכין הצעת מחיר או חשבונית, קולט מסמכים מהמייל ומהוואטסאפ, שומר היסטוריית מחירים של ספקים ומנהל יומן ומשימות.</p>
+      <div class="chat" aria-label="המחשה של שיחה">
+        <span class="tag-illu">המחשה</span>
+        <div class="bubble me">תכין הצעת מחיר לדני: 40 שקי מלט ו-200 בלוקים</div>
+        <div class="bubble bot">הכנתי טיוטה. <b>לאשר ולשלוח לדני?</b></div>
+      </div>
+      <div class="chips-static"><span>הצעות מחיר</span><span>חשבוניות</span><span>קליטת מסמכים</span><span>מחירי ספקים</span><span>יומן ומשימות</span></div>
+    </article>
+    <!-- פרויקט הבא נכנס כאן -->
+    </div>
+  </section>
+
+  <section class="card" id="form-card" aria-labelledby="form-t">
+    <form id="fit" novalidate>
+      <h2 class="sec-title" id="form-t">שאלון התאמה</h2>
+      <p class="sec-sub">ברוב השאלות פשוט בוחרים תשובה.</p>
+      <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <p class="step-label" id="step-label" aria-live="polite">שלב 1 מתוך 4 · איך זה עובד היום</p>
+
+      <!-- step 1 -->
+      <div class="step active" data-step="1">
+        <fieldset class="q" data-req="system">
+          <legend>איך מנוהל המלאי היום?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="system" value="תוכנת קופה / הנהלת חשבונות"><span class="box"></span>תוכנת קופה / הנהלת חשבונות</label>
+            <label class="opt"><input type="radio" name="system" value="אקסל"><span class="box"></span>אקסל</label>
+            <label class="opt"><input type="radio" name="system" value="דפים וזיכרון"><span class="box"></span>דפים וזיכרון</label>
+            <label class="opt"><input type="radio" name="system" value="מערכת ERP"><span class="box"></span>מערכת ERP</label>
+            <label class="opt wide"><input type="radio" name="system" value="אחר"><span class="box"></span>אחר</label>
+          </div>
+          <p class="err">בחר תשובה אחת.</p>
+        </fieldset>
+        <fieldset class="q" data-req="skus">
+          <legend>כמה מוצרים שונים (מק"טים) יש בערך?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="skus" value="עד 2,000"><span class="box"></span>עד 2,000</label>
+            <label class="opt"><input type="radio" name="skus" value="2,000–10,000"><span class="box"></span>2,000 עד 10,000</label>
+            <label class="opt"><input type="radio" name="skus" value="מעל 10,000"><span class="box"></span>מעל 10,000</label>
+            <label class="opt"><input type="radio" name="skus" value="לא בטוח"><span class="box"></span>לא בטוח</label>
+          </div>
+          <p class="err">בחר תשובה אחת.</p>
+        </fieldset>
+        <fieldset class="q" data-req="locations">
+          <legend>איפה נמצאת הסחורה?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="locations" value="חנות אחת"><span class="box"></span>חנות אחת</label>
+            <label class="opt"><input type="radio" name="locations" value="חנות + מחסן או חצר"><span class="box"></span>חנות + מחסן או חצר</label>
+            <label class="opt wide"><input type="radio" name="locations" value="כמה סניפים"><span class="box"></span>כמה סניפים</label>
+          </div>
+          <p class="err">בחר תשובה אחת.</p>
+        </fieldset>
+      </div>
+
+      <!-- step 2 -->
+      <div class="step" data-step="2">
+        <fieldset class="q" data-req="pains">
+          <legend>מה הכי מציק במלאי היום?<span class="hint">אפשר לבחור כמה</span></legend>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="pains" value="חוסרים שמגלים מאוחר"><span class="box"></span>חוסרים שמגלים מאוחר מדי</label>
+            <label class="opt"><input type="checkbox" name="pains" value="סחורה תקועה"><span class="box"></span>סחורה שתקועה על המדף</label>
+            <label class="opt"><input type="checkbox" name="pains" value="ספירות ארוכות"><span class="box"></span>ספירות מלאי ארוכות</label>
+            <label class="opt"><input type="checkbox" name="pains" value="הזמנות מספקים לפי תחושה"><span class="box"></span>הזמנות מספקים לפי תחושה</label>
+            <label class="opt"><input type="checkbox" name="pains" value="פער בין המחשב למדף"><span class="box"></span>פער בין המחשב למדף</label>
+            <label class="opt"><input type="checkbox" name="pains" value="פחת וגניבות"><span class="box"></span>פחת וגניבות</label>
+            <label class="opt"><input type="checkbox" name="pains" value="לא ברור מה מרוויח"><span class="box"></span>לא ברור מה מרוויח ומה לא</label>
+            <label class="opt"><input type="checkbox" name="pains" value="אחר" id="pains-other-cb"><span class="box"></span>אחר</label>
+          </div>
+          <div class="other-wrap" id="pains-other-wrap">
+            <input class="t" type="text" name="painsOther" id="painsOther" maxlength="300" placeholder="מה עוד מציק?" aria-label="מה עוד מציק">
+          </div>
+          <p class="err" id="pains-err">בחר לפחות דבר אחד.</p>
+        </fieldset>
+        <fieldset class="q" data-req="timing">
+          <legend>מתי היית רוצה שזה יעבוד?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="timing" value="כמה שיותר מהר"><span class="box"></span>כמה שיותר מהר</label>
+            <label class="opt"><input type="radio" name="timing" value="בחודשים הקרובים"><span class="box"></span>בחודשים הקרובים</label>
+            <label class="opt wide"><input type="radio" name="timing" value="רק בודק כרגע"><span class="box"></span>רק בודק כרגע</label>
+          </div>
+          <p class="err">בחר תשובה אחת.</p>
+        </fieldset>
+      </div>
+
+      <!-- step 3 -->
+      <div class="step" data-step="3">
+        <fieldset class="q">
+          <legend>יש עוד משהו בחנות שלוקח לכם הרבה זמן?<span class="hint">לא חובה. אפשר לבחור כמה</span></legend>
+          <div class="opts" style="grid-template-columns:1fr">
+            <label class="opt"><input type="checkbox" name="extras" value="הזמנות מקבלנים בוואטסאפ"><span class="box"></span><span>הזמנות מקבלנים בוואטסאפ<small>רשימה או תמונה שקבלן שולח הופכת להצעת מחיר מוכנה, עם בדיקה שיש במלאי</small></span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="אשראי וגבייה מקבלנים"><span class="box"></span><span>חובות של קבלנים<small>מי חייב כמה ומאז מתי, תקרת אשראי ותזכורות תשלום אוטומטיות</small></span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="הובלות לאתרים"><span class="box"></span><span>הובלות לאתרי בנייה<small>לוח הובלות למשאיות ולמנוף, חתימה ותמונה בפריקה, עדכון לקבלן שהמשאית בדרך</small></span></label>
+            <label class="opt"><input type="checkbox" name="extras" value="לא כרגע, רק מלאי" id="extras-none"><span class="box"></span>לא כרגע, רק מלאי</label>
+          </div>
+          <p class="note-line">אם יש, אפשר לחבר את זה לאותה מערכת.</p>
+        </fieldset>
+      </div>
+
+      <!-- step 4 -->
+      <div class="step" data-step="4">
+        <div class="q" data-req="name">
+          <label class="ql" for="name">שם</label>
+          <input class="t" type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
+          <p class="err">צריך שם כדי שאדע למי לחזור.</p>
+        </div>
+        <div class="q" data-req="phone">
+          <label class="ql" for="phone">נייד</label>
+          <input class="t" type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="050-0000000" required>
+          <p class="err">צריך מספר נייד תקין, למשל 050-1234567.</p>
+        </div>
+        <div class="q">
+          <label class="ql" for="store">שם החנות <span class="hint" style="display:inline">(לא חובה)</span></label>
+          <input class="t" type="text" id="store" name="store" autocomplete="organization" maxlength="80">
+        </div>
+        <fieldset class="q" data-req="callTime">
+          <legend>מתי נוח לדבר?</legend>
+          <div class="opts" style="grid-template-columns:repeat(3,1fr)">
+            <label class="opt"><input type="radio" name="callTime" value="בוקר"><span class="box"></span>בוקר</label>
+            <label class="opt"><input type="radio" name="callTime" value="צהריים"><span class="box"></span>צהריים</label>
+            <label class="opt"><input type="radio" name="callTime" value="ערב"><span class="box"></span>ערב</label>
+          </div>
+          <p class="err">בחר מתי נוח לך.</p>
+        </fieldset>
+        <div class="q">
+          <label class="ql" for="note">משהו שחשוב לך שאדע? <span class="hint" style="display:inline">(לא חובה)</span></label>
+          <textarea class="t" id="note" name="note" maxlength="1000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label>אתר<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="btn btn-ghost" id="back" hidden>חזרה</button>
+        <button type="button" class="btn btn-gold" id="next">הבא</button>
+      </div>
+
+      <div class="fail" id="fail" role="alert">
+        <p>משהו השתבש בשליחה. התשובות שלך לא נמחקו.</p>
+        <div class="row-btns">
+          <button type="button" class="btn btn-ghost" id="retry">לנסות שוב</button>
+          <a class="btn btn-gold" id="wa-fallback" href="#" target="_blank" rel="noopener">שליחת התשובות בוואטסאפ</a>
+        </div>
+      </div>
+    </form>
+
+    <div class="done" id="done" role="status">
+      <div class="check"></div>
+      <h2>השאלון התקבל</h2>
+      <p id="done-text">תודה. אעבור על התשובות ואחזור אליך.</p>
+      <a class="btn btn-ghost" id="wa-done" href="#" target="_blank" rel="noopener">עדכן אותי בוואטסאפ שסיימת</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="after-t">
+    <h2 class="sec-title" id="after-t">מה קורה אחרי השליחה</h2>
+    <div class="after" style="margin-top:18px">
+      <div><b>קורא את התשובות</b><span>ומבין מה קורה אצלך היום.</span></div>
+      <div><b>מתקשר אליך</b><span>בזמן שבחרת, לשיחה קצרה.</span></div>
+      <div><b>שולח הצעה בכתב</b><span>מה נבנה, כמה זמן זה ייקח וכמה זה עולה. אין התחייבות.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-t">
+    <h2 class="sec-title" id="faq-t">שאלות נפוצות</h2>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>צריך להחליף את תוכנת הקופה?</summary><p>לא בהכרח. קודם בודקים מה יש לך היום ואיך מתחברים אליו.</p></details>
+      <details><summary>כמה זמן לוקח להקים?</summary><p>תלוי בהיקף. אחרי השאלון והשיחה תקבל לוח זמנים מסודר.</p></details>
+      <details><summary>כמה זה עולה?</summary><p>המחיר נקבע אחרי שמבינים מה באמת צריך. ההצעה מגיעה בכתב, בלי התחייבות.</p></details>
+      <details><summary>מה קורה עם התשובות שלי?</summary><p>הן משמשות רק כדי לחזור אליך עם הצעה מתאימה, ולא עוברות לאף אחד אחר.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <a class="btn btn-ghost" id="wa-footer" href="#" target="_blank" rel="noopener">שאלות? כתוב לי בוואטסאפ</a>
+    <span>נדב קנה · <bdi>#חוסך לך</bdi> · התשובות לשאלון נשמרות רק כדי לחזור אליך.</span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var CONFIG = {
+    scriptUrl: "https://script.google.com/macros/s/AKfycbypKRG-FeGqBewcq3psVYvlDk_LKD-_gBMP30LFH3ksqZ0BmHGUb96cv-iiJMpOYKMEEw/exec",
+    whatsapp: "972552771520"           // בפורמט בינלאומי בלי +, למשל 972501234567
+  };
+  var STEP_NAMES = ["איך זה עובד היום","מה הכי מציק","עוד דברים בחנות","איך חוזרים אליך"];
+  var form = document.getElementById("fit");
+  var steps = [].slice.call(form.querySelectorAll(".step"));
+  var bars = [].slice.call(form.querySelectorAll(".progress i"));
+  var label = document.getElementById("step-label");
+  var nextBtn = document.getElementById("next");
+  var backBtn = document.getElementById("back");
+  var fail = document.getElementById("fail");
+  var card = document.getElementById("form-card");
+  var cur = 0, sending = false;
+
+  var refRaw = new URLSearchParams(location.search).get("r") || "";
+  var ref = refRaw.replace(/[^\w\-]/g, "").slice(0, 40);
+
+  function waLink(text){
+    var n = String(CONFIG.whatsapp).replace(/\D/g, "");
+    return "https://wa.me/" + n + "?text=" + encodeURIComponent(text);
+  }
+  var hasWa = /^\d{11,13}$/.test(String(CONFIG.whatsapp));
+  if (!hasWa) ["wa-footer","wa-done","wa-fallback"].forEach(function(id){ document.getElementById(id).hidden = true; });
+  document.getElementById("wa-footer").href = waLink("היי, יש לי שאלה על שאלון ההתאמה למלאי");
+
+  function vals(name){
+    return [].slice.call(form.querySelectorAll('input[name="'+name+'"]:checked')).map(function(i){return i.value;});
+  }
+  function val(name){ var el = form.elements[name]; return el && el.value ? String(el.value).trim() : ""; }
+
+  function showErr(q, on){ var e = q.querySelector(".err"); if (e) e.classList.toggle("show", on); }
+
+  function validateStep(i){
+    var ok = true, first = null;
+    [].slice.call(steps[i].querySelectorAll("[data-req]")).forEach(function(q){
+      var k = q.getAttribute("data-req"), good;
+      if (k === "name") good = val("name").length >= 2;
+      else if (k === "phone") good = /^0\d{8,9}$/.test(val("phone").replace(/[\s\-()]/g, "").replace(/^\+?972/, "0"));
+      else if (k === "pains") {
+        var p = vals("pains");
+        good = p.length > 0 && (p.indexOf("אחר") < 0 || val("painsOther").length > 0);
+        document.getElementById("pains-err").textContent = p.length === 0 ? "בחר לפחות דבר אחד." : "כתוב בקצרה מה עוד מציק.";
+      }
+      else good = vals(k).length > 0;
+      showErr(q, !good);
+      if (!good) { ok = false; if (!first) first = q; }
+    });
+    if (first) first.scrollIntoView({behavior:"smooth", block:"center"});
+    return ok;
+  }
+
+  function go(i){
+    steps[cur].classList.remove("active");
+    cur = i;
+    steps[cur].classList.add("active");
+    bars.forEach(function(b, j){ b.classList.toggle("on", j <= cur); });
+    label.textContent = "שלב " + (cur+1) + " מתוך 4 · " + STEP_NAMES[cur];
+    backBtn.hidden = cur === 0;
+    nextBtn.textContent = cur === steps.length - 1 ? "שליחת השאלון" : "הבא";
+    fail.classList.remove("show");
+    card.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  // clear an error as soon as the question is answered
+  form.addEventListener("change", function(e){
+    var q = e.target.closest("[data-req]");
+    if (q && q.querySelector(".err.show")) validateStepQuiet(q);
+    if (e.target.id === "pains-other-cb") {
+      document.getElementById("pains-other-wrap").classList.toggle("show", e.target.checked);
+      if (e.target.checked) document.getElementById("painsOther").focus();
+    }
+    if (e.target.name === "extras") {
+      var none = document.getElementById("extras-none");
+      if (e.target === none && none.checked) {
+        [].slice.call(form.querySelectorAll('input[name="extras"]')).forEach(function(i){ if (i !== none) i.checked = false; });
+      } else if (e.target !== none && e.target.checked) none.checked = false;
+    }
+  });
+  function validateStepQuiet(q){
+    var k = q.getAttribute("data-req");
+    if (k === "name" || k === "phone") return;
+    if (k === "pains") { var p = vals("pains"); showErr(q, !(p.length && (p.indexOf("אחר") < 0 || val("painsOther")))); return; }
+    showErr(q, vals(k).length === 0);
+  }
+  form.addEventListener("input", function(e){
+    var q = e.target.closest("[data-req]");
+    if (q && (e.target.id === "name" || e.target.id === "phone")) showErr(q, false);
+    if (e.target.id === "painsOther") showErr(form.querySelector('[data-req="pains"]'), false);
+  });
+  form.addEventListener("submit", function(e){ e.preventDefault(); nextBtn.click(); });
+
+  backBtn.addEventListener("click", function(){ if (cur > 0) go(cur - 1); });
+  nextBtn.addEventListener("click", function(){
+    if (!validateStep(cur)) return;
+    if (cur < steps.length - 1) go(cur + 1); else send();
+  });
+  document.getElementById("retry").addEventListener("click", send);
+
+  function collect(){
+    return {
+      ref: ref,
+      name: val("name"),
+      phone: val("phone"),
+      store: val("store"),
+      system: vals("system").join(""),
+      skus: vals("skus").join(""),
+      locations: vals("locations").join(""),
+      pains: vals("pains"),
+      painsOther: val("painsOther"),
+      timing: vals("timing").join(""),
+      extras: vals("extras"),
+      callTime: vals("callTime").join(""),
+      note: val("note"),
+      website: val("website")
+    };
+  }
+
+  function summary(d){
+    return [
+      "היי, מילאתי את שאלון ההתאמה:",
+      "שם: " + d.name + (d.store ? " (" + d.store + ")" : ""),
+      "נייד: " + d.phone,
+      "ניהול מלאי היום: " + d.system,
+      "מק\"טים: " + d.skus + " · " + d.locations,
+      "מה מציק: " + d.pains.join(", ") + (d.painsOther ? " – " + d.painsOther : ""),
+      "מתי: " + d.timing,
+      d.extras.length ? "עוד: " + d.extras.join(", ") : "",
+      "נוח לדבר: " + d.callTime,
+      d.note ? "הערה: " + d.note : "",
+      ref ? "קוד: " + ref : ""
+    ].filter(Boolean).join("\n");
+  }
+
+  function send(){
+    if (sending) return;
+    var d = collect();
+    sending = true;
+    nextBtn.disabled = true; backBtn.disabled = true;
+    nextBtn.textContent = "שולח...";
+    fail.classList.remove("show");
+    document.getElementById("wa-fallback").href = waLink(summary(d));
+
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 20000);
+    var p = /^https:\/\//.test(CONFIG.scriptUrl)
+      ? fetch(CONFIG.scriptUrl, {method:"POST", body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined, redirect:"follow"})
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (!j || j.ok !== true) throw new Error("bad"); })
+      : Promise.reject(new Error("no-endpoint"));
+
+    p.then(function(){
+      clearTimeout(timer);
+      form.style.display = "none";
+      var t = d.callTime ? "תודה, " + d.name + ". אעבור על התשובות ואחזור אליך ב" + d.callTime + "." : "תודה. אעבור על התשובות ואחזור אליך.";
+      document.getElementById("done-text").textContent = t;
+      document.getElementById("wa-done").href = waLink("היי, מילאתי עכשיו את שאלון ההתאמה. " + d.name);
+      document.getElementById("done").classList.add("show");
+      card.scrollIntoView({behavior:"smooth", block:"start"});
+    }).catch(function(){
+      clearTimeout(timer);
+      sending = false;
+      nextBtn.disabled = false; backBtn.disabled = false;
+      nextBtn.textContent = "שליחת השאלון";
+      fail.classList.add("show");
+    }).then(function(){ sending = false; });
+  }
+})();
+</script>
+</body>
+</html>
